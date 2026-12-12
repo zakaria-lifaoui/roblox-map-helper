@@ -1,7 +1,7 @@
 // RoBuilder AI — الواجهة: التوليد، التابات، التصدير، السجل
 (function () {
   "use strict";
-  var state = { genres: [], complexity: "medium", style: "dark", bp: null, tab: "design" };
+  var state = { genres: [], complexity: "medium", style: "dark", detail: "medium", bp: null, tab: "design" };
   var CFG = "robo_cfg_v1", HIST = "robo_hist_v1";
 
   function el(id) { return document.getElementById(id); }
@@ -67,6 +67,14 @@
       }));
     });
 
+    var det = el("r-detail");
+    det.innerHTML = "";
+    [["light", "خفيف"], ["medium", "متوسط"], ["rich", "غني"]].forEach(function (p) {
+      det.appendChild(chip(p[1], state.detail === p[0], function () {
+        state.detail = p[0]; renderControls(); saveCfg();
+      }));
+    });
+
     var s = el("r-style");
     s.innerHTML = "";
     [["dark", "مظلم"], ["bright", "ملون"], ["real", "واقعي"], ["cartoon", "كرتوني"]].forEach(function (p) {
@@ -77,12 +85,12 @@
   }
 
   function saveCfg() {
-    try { localStorage.setItem(CFG, JSON.stringify({ g: state.genres, c: state.complexity, s: state.style })); } catch (e) {}
+    try { localStorage.setItem(CFG, JSON.stringify({ g: state.genres, c: state.complexity, s: state.style, d: state.detail })); } catch (e) {}
   }
   function loadCfg() {
     try {
       var v = JSON.parse(localStorage.getItem(CFG) || "null");
-      if (v) { state.genres = v.g || []; state.complexity = v.c || "medium"; state.style = v.s || "dark"; }
+      if (v) { state.genres = v.g || []; state.complexity = v.c || "medium"; state.style = v.s || "dark"; state.detail = v.d || "medium"; }
     } catch (e) {}
   }
 
@@ -92,7 +100,7 @@
     if (!idea) { toast("كتب فكرة اللعبة الأول", true); return; }
     var bp;
     try {
-      bp = window.RB.build(idea, state.genres, state.complexity, state.style);
+      bp = window.RB.build(idea, state.genres, state.complexity, state.style, state.detail);
     } catch (e) {
       toast("وقع مشكل فالتوليد: " + e.message, true);
       return;
@@ -125,9 +133,30 @@
     head.innerHTML = "<h2>" + esc(bp.design.titles[0]) + "</h2>" +
       "<div class=\"tags\">" + bp.design.genres.map(function (n) { return "<span class=\"tag\">" + esc(n) + "</span>"; }).join("") +
       "<span class=\"tag alt\">" + esc(bp.style.name) + "</span>" +
-      "<span class=\"tag alt\">" + esc(bp.map.sizeLabel) + "</span></div>" +
+      "<span class=\"tag alt\">" + esc(bp.map.sizeLabel) + "</span>" +
+      "<span class=\"tag alt\">تفاصيل: " + esc((window.RB.DENSITY[bp.detail] || {}).name || "") + "</span></div>" +
       "<p class=\"hint\">" + esc(bp.idea) + "</p>";
     out.appendChild(head);
+
+    var dec = window.RB.decor ? window.RB.decor(bp) : { parts: [] };
+    var base = bp.map.rooms.length * 8 + bp.map.corridors.length * 4 +
+      Math.round(bp.map.props.length * 1.6) + bp.map.doors.length + bp.map.keys.length + 8;
+    var stats = document.createElement("div");
+    stats.className = "panel stats";
+    [
+      [bp.map.rooms.length, "غرفة"],
+      [bp.map.corridors.length, "ممر"],
+      [bp.map.doors.length, "باب + مفتاح"],
+      [bp.map.props.length, "پروپ"],
+      [dec.parts.length, "ديكور"],
+      [base + dec.parts.length, "قطعة"]
+    ].forEach(function (s) {
+      var d = document.createElement("div");
+      d.className = "stat";
+      d.innerHTML = "<b dir=\"ltr\">" + s[0] + "</b><span>" + s[1] + "</span>";
+      stats.appendChild(d);
+    });
+    out.appendChild(stats);
 
     var strip = document.createElement("div");
     strip.className = "secstrip";
