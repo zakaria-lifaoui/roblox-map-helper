@@ -473,7 +473,6 @@
     renderRoom();
   }
 
-  window.__dbg = { buildParts: buildParts, buildScript: buildScript, fullListText: fullListText };
   load();
   renderAll();
   renderScripts();
