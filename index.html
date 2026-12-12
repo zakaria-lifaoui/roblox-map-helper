@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساعد المابات</title>
+<meta name="theme-color" content="#0d0b14">
+<meta name="description" content="مساعد بناء مابات Roblox: لائحة القطع بالتفاصيل، مكتبة سكريبتات، وخطوات بالترتيب.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>مساعد المابات</h1>
+      <p>Rustudio · Roblox</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ========== ROOM TAB ========== -->
+  <section id="tab-room" class="tab active">
+    <div class="panel">
+      <h2 class="panel-title">1. نوع الغرفة</h2>
+      <div class="chips" id="pick-type"></div>
+
+      <h2 class="panel-title">2. القياس</h2>
+      <div class="chips" id="pick-size"></div>
+
+      <h2 class="panel-title">3. اللون</h2>
+      <div class="chips" id="pick-theme"></div>
+    </div>
+
+    <div class="panel summary" id="room-summary"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-copy-all" type="button">انسخ اللائحة كاملة</button>
+      <button class="btn" id="btn-copy-script" type="button">انسخ سكريبت يبني الغرفة</button>
+    </div>
+
+    <h2 class="section-title">القطع بالتفاصيل <span id="parts-count" class="count"></span></h2>
+    <p class="hint">دير كل قطعة فـRustudio: من Explorer ضغط على +، اختار Part، من بعد بدل الاسم و Size و Position و Color و Material من Properties.</p>
+    <div id="parts-list" class="parts"></div>
+  </section>
+
+  <!-- ========== SCRIPTS TAB ========== -->
+  <section id="tab-scripts" class="tab">
+    <p class="hint">كل سكريبت فيه زر نسخ. عرف فين كيتحط قبل ما تلصق.</p>
+    <div id="scripts-list" class="scripts"></div>
+  </section>
+
+  <!-- ========== STEPS TAB ========== -->
+  <section id="tab-steps" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">الخطوات بالترتيب</h2>
+      <p class="hint">علّم على كل خطوة ملي تكملها. كتبقى محفوظة فتيليفونك.</p>
+      <div id="steps-list" class="steps"></div>
+      <button class="btn small" id="btn-reset-steps" type="button">عاود من الأول</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tabbtn active" data-tab="room" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>الغرفة</button>
+  <button class="tabbtn" data-tab="scripts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>السكريبتات</button>
+  <button class="tabbtn" data-tab="steps" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>الخطوات</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
