@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مساعد المابات</title>
+<title>RoBuilder AI — مساعد مابات Roblox</title>
 <meta name="theme-color" content="#0d0b14">
-<meta name="description" content="اكتب فكرة ماب، وخود سكريبت واحد كيبني الماب كامل فـRoblox. + لائحة قطع ومكتبة سكريبتات.">
+<meta name="description" content="كتب فكرة لعبة Roblox، اختار النوع، وخود blueprint كامل: تصميم، Explorer، سكريبتات، وسكريبت واحد كيبني الماب.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -17,40 +17,47 @@
   <div class="brand">
     <span class="dot"></span>
     <div>
-      <h1>مساعد المابات</h1>
-      <p>Rustudio · Roblox</p>
+      <h1>RoBuilder AI</h1>
+      <p>مابات و ألعاب Roblox · Rustudio</p>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- ========== MAP TAB ========== -->
-  <section id="tab-map" class="tab active">
+  <!-- ========== GENERATOR ========== -->
+  <section id="tab-gen" class="tab active">
     <div class="panel">
-      <h2 class="panel-title">اكتب فكرة الماب</h2>
-      <textarea id="idea" rows="3" placeholder="مثال: سجن مهجور، محطة فضاء، غابة فالليل..."></textarea>
-      <div class="chips" id="pick-idea"></div>
+      <h2 class="panel-title">فكرة اللعبة</h2>
+      <textarea id="r-idea" rows="3" placeholder="مثال: سجن مهجور فيه وحش، ولا تايكون ديال الحلويات، ولا أوبي فالفضاء..."></textarea>
 
-      <h2 class="panel-title">قداش كبير؟</h2>
-      <div class="chips" id="pick-msize"></div>
+      <h2 class="panel-title">النوع <span class="count">(اختار واحد ولا جوج، ولا خليه تلقائي)</span></h2>
+      <div class="chips" id="r-genres"></div>
 
-      <button class="btn primary wide" id="btn-gen" type="button">ولّد الماب</button>
-      <p class="hint small-note">الأفكار المعروفة (سجن، قصر، غابة، فضاء، دنجن، معبد، مستشفى، مدرسة، مصنع، أوبي) كتخرج مزيان. الأفكار الغريبة بزاف كتخرج تقريبية.</p>
+      <h2 class="panel-title">الحجم</h2>
+      <div class="chips" id="r-complex"></div>
+
+      <h2 class="panel-title">الستايل</h2>
+      <div class="chips" id="r-style"></div>
+
+      <button class="btn primary wide" id="r-gen" type="button">ولّد المشروع كامل</button>
+      <p class="hint small-note">هاد محرك قوالب ماشي AI: الأنواع اللي فاللائحة كتخرج مزيان، والخليط الغريب كيخرج تقريبي.</p>
     </div>
 
-    <div id="map-result"></div>
+    <div id="bp-out"></div>
   </section>
 
-  <!-- ========== PARTS TAB (manual) ========== -->
-  <section id="tab-parts" class="tab">
-    <p class="hint">الطريقة اليدوية: تختار غرفة وحدة، وكتعطيك كل قطعة بتفاصيلها باش تدخلها بيدك فـRustudio.</p>
+  <!-- ========== MANUAL MODE ========== -->
+  <section id="tab-manual" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">الطريقة اليدوية</h2>
+      <p class="hint">إلا بغيتي تبني بيدك: غرفة وحدة بكل قطعة، مكتبة سكريبتات، وخطوات. المولّد اللي فوق كيعطيك ماب كامل.</p>
+    </div>
+
     <div class="panel">
       <h2 class="panel-title">1. نوع الغرفة</h2>
       <div class="chips" id="pick-type"></div>
-
       <h2 class="panel-title">2. القياس</h2>
       <div class="chips" id="pick-size"></div>
-
       <h2 class="panel-title">3. اللون</h2>
       <div class="chips" id="pick-theme"></div>
     </div>
@@ -65,30 +72,31 @@
     <h2 class="section-title">القطع بالتفاصيل <span id="parts-count" class="count"></span></h2>
     <p class="hint">دير كل قطعة فـRustudio: من Explorer ضغط على +، اختار Part، من بعد بدل الاسم و Size و Position و Color و Material من Properties.</p>
     <div id="parts-list" class="parts"></div>
-  </section>
 
-  <!-- ========== SCRIPTS TAB ========== -->
-  <section id="tab-scripts" class="tab">
-    <p class="hint">كل سكريبت فيه زر نسخ. عرف فين كيتحط قبل ما تلصق.</p>
+    <h2 class="section-title">مكتبة السكريبتات</h2>
     <div id="scripts-list" class="scripts"></div>
-  </section>
 
-  <!-- ========== STEPS TAB ========== -->
-  <section id="tab-steps" class="tab">
+    <h2 class="section-title">الخطوات</h2>
     <div class="panel">
-      <h2 class="panel-title">الخطوات بالترتيب</h2>
-      <p class="hint">علّم على كل خطوة ملي تكملها. كتبقى محفوظة فتيليفونك.</p>
       <div id="steps-list" class="steps"></div>
       <button class="btn small" id="btn-reset-steps" type="button">عاود من الأول</button>
+    </div>
+  </section>
+
+  <!-- ========== HISTORY ========== -->
+  <section id="tab-history" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">المشاريع اللي ولدت</h2>
+      <p class="hint">محفوظين فتيليفونك (آخر 15). اضغط «عاود» باش تولد نفس المشروع من جديد.</p>
+      <div id="history-list"></div>
     </div>
   </section>
 </main>
 
 <nav class="tabs">
-  <button class="tabbtn active" data-tab="map" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>الماب</button>
-  <button class="tabbtn" data-tab="parts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>القطع</button>
-  <button class="tabbtn" data-tab="scripts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>السكريبتات</button>
-  <button class="tabbtn" data-tab="steps" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>الخطوات</button>
+  <button class="tabbtn active" data-tab="gen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>المولّد</button>
+  <button class="tabbtn" data-tab="manual" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>اليدوي</button>
+  <button class="tabbtn" data-tab="history" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>السجل</button>
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -96,7 +104,13 @@
 <script src="arch.js"></script>
 <script src="gen.js"></script>
 <script src="lua.js"></script>
+<script src="robo-a.js"></script>
+<script src="robo-b.js"></script>
+<script src="robo-c.js"></script>
+<script src="robo-d.js"></script>
+<script src="robo-build.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="robo-ui.js"></script>
 </body>
 </html>
