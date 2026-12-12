@@ -239,6 +239,16 @@ window.RBXLX = (function () {
       pad("Clue", [rooms[0].x - 8, 1, rooms[0].z + 6], [255, 240, 150], [2, 0.4, 3]);
     }
 
+    // تفاصيل الديكور (نفس المصدر اللي كياخد منو السكريبت)
+    var dec = window.RB.decor(bp);
+    dec.parts.forEach(function (d) {
+      var p = box(d.name, d.size, d.pos, d.color, d.material, {
+        shape: d.shape, rot: d.rot === "z90" ? [[0, -1, 0], [1, 0, 0], [0, 0, 1]] : d.rot === "y90" ? [[0, 0, 1], [0, 1, 0], [-1, 0, 0]] : null,
+        transparency: d.transparency, canCollide: d.canCollide
+      });
+      if (d.light) lights.push({ parent: p, color: d.light.color || d.color, range: d.light.range, brightness: d.light.brightness });
+    });
+
     // السبون والنهاية
     var first = map.rooms[0];
     box("MapSpawn", [6, 1, 6], [first.x, 0.5, first.z], [255, 255, 255], "SmoothPlastic", { transparency: 1, neutral: true, spawn: true });
