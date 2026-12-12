@@ -54,7 +54,7 @@ window.RB = (function () {
     return rgbArr.map(function (v) { return v * style.mul; });
   }
 
-  function build(idea, genreIds, complexity, styleId) {
+  function build(idea, genreIds, complexity, styleId, detailId) {
     var style = STYLES[styleId] || STYLES.dark;
     var ids = (genreIds && genreIds.length) ? genreIds : pickGenres(idea).ids;
     var genres = ids.map(function (id) { return window.RG.byId(id); }).filter(Boolean);
@@ -120,6 +120,7 @@ window.RB = (function () {
 
     var bp = {
       idea: idea, genres: genres, main: main, sizeId: sizeId, style: style,
+      detail: detailId || "medium",
       map: map, colors: colors, mats: mats, lighting: lighting,
       design: design, explorer: explorer, scripts: scripts,
       zones: main.zones, gui: main.gui, passes: passes, products: products,
@@ -229,6 +230,7 @@ window.RB = (function () {
     p("");
     p(window.LUA.BUILDER);
     p("");
+    p(decorBlock(bp));
     p("-- ===== كل شي كيتحط فالفولدر =====");
     p("for _, obj in ipairs(workspace:GetChildren()) do");
     p("\tif obj:IsA(\"BasePart\") and obj.Name ~= \"Baseplate\" and obj.Parent == workspace then");
@@ -239,6 +241,51 @@ window.RB = (function () {
     p(genreObjects(bp));
     p("");
     p("print(\"[" + bp.main.en + "] الماب تبنى: \" .. #MAP.rooms .. \" غرفة\")");
+    return L.join("\n");
+  }
+
+  function decorBlock(bp) {
+    var dec = window.RB.decor(bp);
+    var L = [];
+    L.push("-- ===== تفاصيل: " + (window.RB.DENSITY[bp.detail] || { name: "متوسط" }).name + " (" + dec.parts.length + " قطعة) =====");
+    L.push("local DECOR = {");
+    dec.parts.forEach(function (d) {
+      var row = "	{n=\"" + d.name + "\", s={" + d.size.map(n).join(",") + "}, p={" + d.pos.map(n).join(",") +
+        "}, c={" + d.color.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))); }).join(",") +
+        "}, m=\"" + d.material + "\", sh=\"" + d.shape + "\", rot=\"" + (d.rot || "") + "\", tr=" + n(d.transparency) +
+        ", col=" + (d.canCollide ? "true" : "false");
+      if (d.light) row += ", lr=" + Math.round(d.light.range) + ", lb=" + n(d.light.brightness);
+      row += "},";
+      L.push(row);
+    });
+    L.push("}");
+    L.push("");
+    L.push("for _, d in ipairs(DECOR) do");
+    L.push("\tlocal prt = Instance.new(\"Part\")");
+    L.push("\tprt.Name = d.n");
+    L.push("\tprt.Size = Vector3.new(d.s[1], d.s[2], d.s[3])");
+    L.push("\tprt.Position = Vector3.new(d.p[1], d.p[2], d.p[3])");
+    L.push("\tprt.Color = Color3.fromRGB(d.c[1], d.c[2], d.c[3])");
+    L.push("\tprt.Material = Enum.Material[d.m]");
+    L.push("\tprt.Anchored = true");
+    L.push("\tprt.CanCollide = d.col");
+    L.push("\tprt.Transparency = d.tr");
+    L.push("\tif d.sh == \"Cylinder\" then");
+    L.push("\t\tprt.Shape = Enum.PartType.Cylinder");
+    L.push("\t\tif d.rot == \"z90\" then prt.CFrame = CFrame.new(prt.Position) * CFrame.Angles(0, 0, math.rad(90)) end");
+    L.push("\t\tif d.rot == \"y90\" then prt.CFrame = CFrame.new(prt.Position) * CFrame.Angles(0, math.rad(90), 0) end");
+    L.push("\telseif d.sh == \"Ball\" then");
+    L.push("\t\tprt.Shape = Enum.PartType.Ball");
+    L.push("\tend");
+    L.push("\tprt.Parent = mapFolder");
+    L.push("\tif d.lr then");
+    L.push("\t\tlocal li = Instance.new(\"PointLight\")");
+    L.push("\t\tli.Color = Color3.fromRGB(d.c[1], d.c[2], d.c[3])");
+    L.push("\t\tli.Range = d.lr");
+    L.push("\t\tli.Brightness = d.lb");
+    L.push("\t\tli.Parent = prt");
+    L.push("\tend");
+    L.push("end");
     return L.join("\n");
   }
 
