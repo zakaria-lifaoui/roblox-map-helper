@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مساعد المابات</title>
 <meta name="theme-color" content="#0d0b14">
-<meta name="description" content="مساعد بناء مابات Roblox: لائحة القطع بالتفاصيل، مكتبة سكريبتات، وخطوات بالترتيب.">
+<meta name="description" content="اكتب فكرة ماب، وخود سكريبت واحد كيبني الماب كامل فـRoblox. + لائحة قطع ومكتبة سكريبتات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -24,8 +24,26 @@
 </header>
 
 <main>
-  <!-- ========== ROOM TAB ========== -->
-  <section id="tab-room" class="tab active">
+  <!-- ========== MAP TAB ========== -->
+  <section id="tab-map" class="tab active">
+    <div class="panel">
+      <h2 class="panel-title">اكتب فكرة الماب</h2>
+      <textarea id="idea" rows="3" placeholder="مثال: سجن مهجور، محطة فضاء، غابة فالليل..."></textarea>
+      <div class="chips" id="pick-idea"></div>
+
+      <h2 class="panel-title">قداش كبير؟</h2>
+      <div class="chips" id="pick-msize"></div>
+
+      <button class="btn primary wide" id="btn-gen" type="button">ولّد الماب</button>
+      <p class="hint small-note">الأفكار المعروفة (سجن، قصر، غابة، فضاء، دنجن، معبد، مستشفى، مدرسة، مصنع، أوبي) كتخرج مزيان. الأفكار الغريبة بزاف كتخرج تقريبية.</p>
+    </div>
+
+    <div id="map-result"></div>
+  </section>
+
+  <!-- ========== PARTS TAB (manual) ========== -->
+  <section id="tab-parts" class="tab">
+    <p class="hint">الطريقة اليدوية: تختار غرفة وحدة، وكتعطيك كل قطعة بتفاصيلها باش تدخلها بيدك فـRustudio.</p>
     <div class="panel">
       <h2 class="panel-title">1. نوع الغرفة</h2>
       <div class="chips" id="pick-type"></div>
@@ -67,13 +85,17 @@
 </main>
 
 <nav class="tabs">
-  <button class="tabbtn active" data-tab="room" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>الغرفة</button>
+  <button class="tabbtn active" data-tab="map" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>الماب</button>
+  <button class="tabbtn" data-tab="parts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>القطع</button>
   <button class="tabbtn" data-tab="scripts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>السكريبتات</button>
   <button class="tabbtn" data-tab="steps" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>الخطوات</button>
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="arch.js"></script>
+<script src="gen.js"></script>
+<script src="lua.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
