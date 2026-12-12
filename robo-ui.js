@@ -102,6 +102,7 @@
     renderBlueprint();
     pushHistory(bp, idea);
     el("bp-out").scrollIntoView({ behavior: "smooth", block: "start" });
+    runAi(bp, idea);
   }
 
   var SECTIONS = [
@@ -188,6 +189,9 @@
     }).join("") + "</div>";
     html += "<h3 class=\"sub\">التقدم</h3><p class=\"body\">" + esc(d.progression) + "</p>";
     html += "<h3 class=\"sub\">الفوز والخسارة</h3><p class=\"body\">" + esc(d.winLose) + "</p>";
+    if (d.ideas && d.ideas.length) {
+      html += "<h3 class=\"sub\">أفكار زيادة (AI)</h3><ul class=\"steps-list\">" + d.ideas.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    }
     return block("تصميم اللعبة", html);
   }
 
@@ -445,6 +449,89 @@
     return L.join("\n");
   }
 
+
+  // ---------- AI ----------
+  function aiStatus(msg, kind) {
+    var box = el("ai-status");
+    if (!box) return;
+    box.style.display = "block";
+    box.className = "note-box" + (kind === "warn" ? " warn" : "");
+    box.textContent = msg;
+  }
+
+  function fillModels(models, current) {
+    var sel = el("ai-model");
+    if (!sel) return;
+    sel.innerHTML = "";
+    (models || []).forEach(function (m) {
+      var o = document.createElement("option");
+      o.value = m; o.textContent = m;
+      if (m === current) o.selected = true;
+      sel.appendChild(o);
+    });
+    if (!sel.options.length && current) {
+      var o2 = document.createElement("option");
+      o2.value = current; o2.textContent = current;
+      sel.appendChild(o2);
+    }
+  }
+
+  function runAi(bp, idea) {
+    var c = window.RoboAI.cfg();
+    if (!c.key) {
+      bp.aiUsed = false;
+      aiStatus(window.RoboAI.message({ kind: "nokey" }), "warn");
+      return;
+    }
+    aiStatus("كنسالي AI (" + (c.model || "?") + ")...", "");
+    window.RoboAI.enrich(bp, idea).then(function (res) {
+      bp.aiUsed = !!res.used;
+      if (res.used) {
+        aiStatus("AI خدام: التصميم تكتب بـ" + res.model + ". السكريبتات والماب من محرك التطبيق.", "");
+        renderBlueprint();
+      } else {
+        aiStatus(window.RoboAI.message(res.error), "warn");
+      }
+    });
+  }
+
+  function initAi() {
+    var c = window.RoboAI.cfg();
+    if (c.model) fillModels([], c.model);
+    if (c.key) aiStatus("مفتاح محفوظ فهاد المتصفح. الموديل: " + (c.model || "?"), "");
+
+    el("ai-save").addEventListener("click", function () {
+      var key = (el("ai-key").value || "").trim();
+      if (!key) { aiStatus("حط المفتاح الأول.", "warn"); return; }
+      aiStatus("كنتحقق من المفتاح...", "");
+      window.RoboAI.verify(key).then(function (res) {
+        if (!res.ok) {
+          aiStatus("المفتاح ما خدمش: " + window.RoboAI.message(res.error).replace("بلا AI: ", ""), "warn");
+          return;
+        }
+        window.RoboAI.saveCfg({ key: key, model: res.model });
+        fillModels(res.models.filter(function (m) { return /generateContent/.test(m) || true; }), res.model);
+        el("ai-key").value = "";
+        aiStatus("المفتاح خدام ✓ الموديل: " + res.model + ". دابا ولّد مشروع وغادي يتكتب بالAI.", "");
+      });
+    });
+
+    el("ai-clear").addEventListener("click", function () {
+      window.RoboAI.clearKey();
+      el("ai-key").value = "";
+      fillModels([], null);
+      aiStatus("تحيد المفتاح. التطبيق غادي يخدم بمحرك القوالب.", "warn");
+    });
+
+    el("ai-model").addEventListener("change", function () {
+      var cur = window.RoboAI.cfg();
+      if (!cur.key) { aiStatus("حط المفتاح الأول باش تختار موديل.", "warn"); return; }
+      cur.model = el("ai-model").value;
+      window.RoboAI.saveCfg(cur);
+      aiStatus("الموديل تبدل لـ" + cur.model + ".", "");
+    });
+  }
+
   // ---------- تابات ----------
   function showTab(name) {
     document.querySelectorAll(".tab").forEach(function (s) { s.classList.remove("active"); });
@@ -467,6 +554,7 @@
       b.addEventListener("click", function () { showTab(b.dataset.tab); });
     });
     renderHistory();
+    initAi();
   }
 
   window.RoboUI = { init: init, generate: generate, showTab: showTab, exportZip: exportZip };
