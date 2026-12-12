@@ -159,6 +159,16 @@
     exp.className = "btn primary wide";
     exp.textContent = "صدّر المشروع كامل (.zip)";
     exp.addEventListener("click", function () { exportZip(bp); });
+    var rbx = document.createElement("button");
+    rbx.type = "button";
+    rbx.className = "btn wide";
+    rbx.textContent = "صدّر ملف Roblox (.rbxlx)";
+    rbx.addEventListener("click", function () {
+      try {
+        var size = window.RBXLX.download(bp);
+        toast("تحمل ملف .rbxlx (" + Math.round(size / 1024) + " KB) ✓");
+      } catch (e) { toast("ما قدرتش نصنع الملف: " + e.message, true); }
+    });
     var all = document.createElement("button");
     all.type = "button";
     all.className = "btn wide";
@@ -168,6 +178,7 @@
       copy(txt, "السكريبتات تنسخو ✓");
     });
     actions.appendChild(exp);
+    actions.appendChild(rbx);
     actions.appendChild(all);
     out.appendChild(actions);
   }
@@ -243,7 +254,8 @@
     p.className = "panel";
     p.innerHTML = "<h2 class=\"panel-title\">سكريبت البناء (سكريبت واحد)</h2>" +
       "<p class=\"hint\">هاد السكريبت كيبني كلشي فـPlay: الفولدرات، الRemotes، الغرف، الممرات، الأبواب، المفاتيح، والپروپس. " +
-      "حطو فـServerScriptService كـ Script عادي. ماشي Command Bar — Rustudio ما فيهاش.</p>";
+      "حطو فـServerScriptService كـ Script عادي. ماشي Command Bar — Rustudio ما فيهاش.</p>" +
+      "<p class=\"hint\">ولا حمل ملف <b>.rbxlx</b> من تحت: فيه الماب والسكريبتات جاهزين، بلا ما تلصق حتى حاجة. الملف متحقق منو بنيويا، ولكن ما تحلش فـStudio عندنا.</p>";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn primary wide";
