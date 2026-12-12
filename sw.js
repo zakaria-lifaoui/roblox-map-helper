@@ -1,5 +1,5 @@
-const CACHE = "maphelper-v2";
-const FILES = ["./", "./index.html", "./styles.css", "./data.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "maphelper-v3";
+const FILES = ["./", "./index.html", "./styles.css", "./arch.js", "./gen.js", "./lua.js", "./data.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
