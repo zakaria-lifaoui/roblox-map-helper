@@ -40,6 +40,19 @@
       <div class="chips" id="r-style"></div>
 
       <button class="btn primary wide" id="r-gen" type="button">ولّد المشروع كامل</button>
+
+    <details class="panel" id="ai-panel">
+      <summary>إعدادات AI (اختياري)</summary>
+      <p class="hint">بلا مفتاح، التطبيق كيخدم بمحرك القوالب. إلا حطيت مفتاح Google AI Studio، الAI كيكتب التصميم (الأسماء، الحلقة، الميكانيكيات) والتطبيق كيبقى هو اللي كيولد السكريبتات والماب.</p>
+      <input id="ai-key" class="inp" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <div class="actions">
+        <button class="btn primary" id="ai-save" type="button">تحقق وحفظ</button>
+        <button class="btn" id="ai-clear" type="button">حيد المفتاح</button>
+      </div>
+      <label class="lbl">الموديل</label>
+      <select id="ai-model" class="inp"></select>
+      <div id="ai-status" class="note-box" style="display:none"></div>
+    </details>
       <p class="hint small-note">هاد محرك قوالب ماشي AI: الأنواع اللي فاللائحة كتخرج مزيان، والخليط الغريب كيخرج تقريبي.</p>
     </div>
 
@@ -111,6 +124,7 @@
 <script src="robo-build.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="robo-ai.js"></script>
 <script src="robo-ui.js"></script>
 </body>
 </html>
