@@ -169,6 +169,76 @@ window.RBXLX = (function () {
       }
     });
 
+    // أشياء خاصة بكل نوع — نفس اللي كيدير سكريبت البناء
+    var id = bp.main.id, rooms = map.rooms, last = rooms[rooms.length - 1];
+    function pad(name, pos, color, size) {
+      return box(name, size || [8, 1, 8], pos, color, "Neon");
+    }
+    if (id === "obby") {
+      rooms.forEach(function (r, i) { if (i > 0) pad("Checkpoint" + i, [r.x, 0.5, r.z], COL.accent, [10, 1, 10]); });
+      map.corridors.forEach(function (c, i) {
+        if (i % 2 !== 0) return;
+        if (c.axis === "x") pad("KillBrick" + i, [(c.x1 + c.x2) / 2, 0.5, c.z], [255, 60, 60], [6, 1, 6]);
+        else pad("KillBrick" + i, [c.x, 0.5, (c.z1 + c.z2) / 2], [255, 60, 60], [6, 1, 6]);
+      });
+    } else if (id === "tycoon") {
+      var r0 = rooms[0];
+      pad("Dropper", [r0.x - 6, 8, r0.z], COL.accent, [4, 4, 4]);
+      box("Conveyor", [4, 0.4, 24], [r0.x - 6, 1, r0.z], [60, 60, 70], "DiamondPlate");
+      pad("Collector", [r0.x - 6, 0.6, r0.z + 13], [80, 220, 120], [8, 1, 6]);
+      pad("Buy_Dropper1", [r0.x + 8, 1, r0.z], COL.accent, [4, 4, 1]);
+      pad("Buy_Dropper2", [r0.x + 8, 1, r0.z + 8], COL.accent, [4, 4, 1]);
+    } else if (id === "simulator") {
+      rooms.forEach(function (r, i) {
+        for (var k = 1; k <= 3; k++) {
+          var ore = pad("Ore", [r.x + (k - 2) * 8, 2, r.z + 6 + (i + 1) * 2], COL.accent, [5, 5, 5]);
+          ore.material = "Slate";
+        }
+      });
+      pad("SellPad", [rooms[0].x, 0.5, rooms[0].z - 8], [80, 220, 120], [10, 1, 10]);
+      pad("RebirthPad", [rooms[0].x + 10, 0.5, rooms[0].z - 8], [255, 200, 60], [8, 1, 8]);
+    } else if (id === "horror") {
+      box("Body", [2.4, 4.4, 1.4], [last.x, 2.5, last.z], [20, 20, 25], "Plastic", { canCollide: true });
+      pad("Battery", [rooms[1] ? rooms[1].x : 0, 1, rooms[1] ? rooms[1].z : 0], [120, 220, 255], [2, 2, 2]);
+    } else if (id === "fps") {
+      box("RedSpawn", [8, 1, 8], [rooms[0].x, 0.5, rooms[0].z], [200, 60, 60], "Neon", { spawn: true });
+      box("BlueSpawn", [8, 1, 8], [last.x, 0.5, last.z], [60, 120, 220], "Neon", { spawn: true });
+      rooms.forEach(function (r) {
+        for (var k = 1; k <= 3; k++) box("Cover", [4, 4, 4], [r.x + (k - 2) * 9, 2, r.z + 7], COL.wall, "Concrete");
+      });
+    } else if (id === "td") {
+      rooms.forEach(function (r) { pad("Waypoint", [r.x, 0.5, r.z], COL.accent, [6, 1, 6]); });
+      pad("Base", [last.x, 0.5, last.z], [255, 90, 90], [14, 1, 14]);
+      rooms.forEach(function (r) {
+        for (var k = 1; k <= 4; k++) pad("TowerSlot", [r.x + (k - 2.5) * 7, 0.5, r.z - 6], COL.accent, [5, 1, 5]);
+      });
+    } else if (id === "anime") {
+      box("Arena", [120, 2, 120], [rooms[0].x, -1, rooms[0].z], COL.floor, M.floor);
+      for (var pi = 1; pi <= 6; pi++) {
+        box("Pillar", [3, 16, 3], [rooms[0].x + Math.cos(pi) * 30, 8, rooms[0].z + Math.sin(pi) * 30], COL.wall, M.wall);
+      }
+    } else if (id === "rp") {
+      rooms.forEach(function (r, i) {
+        box("HouseDoor", [4, 8, 1], [r.x, 4, r.z], [150, 100, 60], "Wood");
+        if (i === 0) {
+          pad("Job_Doctor", [r.x + 10, 0.5, r.z], [80, 180, 255], [6, 1, 6]);
+          pad("Job_Police", [r.x - 10, 0.5, r.z], [80, 120, 255], [6, 1, 6]);
+          pad("Job_Cashier", [r.x, 0.5, r.z + 12], [255, 200, 80], [6, 1, 6]);
+        }
+      });
+    } else if (id === "mystery") {
+      box("Knife", [1, 4, 0.4], [rooms[0].x + 6, 1, rooms[0].z], [220, 220, 230], "Metal", { canCollide: false, transparency: 1 });
+    } else if (id === "racing") {
+      for (var ci = 1; ci <= 8; ci++) {
+        var ang = (ci / 8) * Math.PI * 2;
+        pad("Checkpoint" + ci, [rooms[0].x + Math.cos(ang) * 70, 0.5, rooms[0].z + Math.sin(ang) * 70], COL.accent, [12, 1, 12]);
+      }
+    } else if (id === "puzzle") {
+      pad("Lock_1234", [rooms[0].x + 12, 4, rooms[0].z], [200, 90, 90], [3, 6, 1]);
+      if (rooms[1]) pad("Lock_4321", [rooms[1].x + 12, 4, rooms[1].z], [200, 90, 90], [3, 6, 1]);
+      pad("Clue", [rooms[0].x - 8, 1, rooms[0].z + 6], [255, 240, 150], [2, 0.4, 3]);
+    }
+
     // السبون والنهاية
     var first = map.rooms[0];
     box("MapSpawn", [6, 1, 6], [first.x, 0.5, first.z], [255, 255, 255], "SmoothPlastic", { transparency: 1, neutral: true, spawn: true });
