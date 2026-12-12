@@ -255,7 +255,7 @@
     p.innerHTML = "<h2 class=\"panel-title\">سكريبت البناء (سكريبت واحد)</h2>" +
       "<p class=\"hint\">هاد السكريبت كيبني كلشي فـPlay: الفولدرات، الRemotes، الغرف، الممرات، الأبواب، المفاتيح، والپروپس. " +
       "حطو فـServerScriptService كـ Script عادي. ماشي Command Bar — Rustudio ما فيهاش.</p>" +
-      "<p class=\"hint\">ولا حمل ملف <b>.rbxlx</b> من تحت: فيه الماب والسكريبتات جاهزين، بلا ما تلصق حتى حاجة. الملف متحقق منو بنيويا، ولكن ما تحلش فـStudio عندنا.</p>";
+      "<p class=\"hint\">ولا حمل ملف <b>rbxlx</b> من تحت: فيه الماب والسكريبتات جاهزين، بلا ما تلصق حتى حاجة. الملف متحقق منو بنيويا، ولكن ما تحلش فـStudio عندنا.</p>";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn primary wide";
