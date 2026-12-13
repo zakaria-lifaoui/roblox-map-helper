@@ -1,4 +1,4 @@
-const CACHE = "robuilder-v4";
+const CACHE = "robuilder-v5";
 const FILES = ["./", "./index.html", "./styles.css", "./arch.js", "./gen.js", "./lua.js", "./robo-a.js", "./robo-b.js", "./robo-c.js", "./robo-d.js", "./robo-build.js", "./robo-detail.js", "./robo-rbxlx.js", "./robo-ai.js", "./robo-ui.js", "./data.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
