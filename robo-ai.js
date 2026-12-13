@@ -40,7 +40,7 @@ window.RoboAI = (function () {
   // ---------- تحقق من المفتاح ----------
   function verify(key) {
     if (!key) return Promise.resolve({ ok: false, error: { kind: "nokey", detail: "ما كاينش مفتاح" } });
-    return fetch(API + "/models?key=" + encodeURIComponent(key), { method: "GET", mode: "cors" })
+    return fetch(API + "/models", { method: "GET", mode: "cors", headers: { "x-goog-api-key": key } })
       .then(function (r) { return r.text().then(function (t) { return { r: r, t: t }; }); })
       .then(function (x) {
         if (!x.r.ok) return { ok: false, error: classify(x.r.status, x.t) };
@@ -76,12 +76,12 @@ window.RoboAI = (function () {
     var c = cfg();
     if (!c.key) return Promise.resolve({ ok: false, error: { kind: "nokey", detail: "ما كاينش مفتاح محفوظ" } });
     var model = c.model;
-    var url = API + "/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(c.key);
+    var url = API + "/models/" + encodeURIComponent(model) + ":generateContent";
     var body = {
       contents: [{ parts: [{ text: prompt(idea, bp) }] }],
       generationConfig: { temperature: 0.85, responseMimeType: "application/json", maxOutputTokens: 2048 }
     };
-    return fetch(url, { method: "POST", mode: "cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    return fetch(url, { method: "POST", mode: "cors", headers: { "Content-Type": "application/json", "x-goog-api-key": c.key }, body: JSON.stringify(body) })
       .then(function (r) { return r.text().then(function (t) { return { r: r, t: t }; }); })
       .then(function (x) {
         if (!x.r.ok) return { ok: false, error: classify(x.r.status, x.t) };
